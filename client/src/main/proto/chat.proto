@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+option java_package = "com.chat.proto";
+option java_outer_classname = "ChatProto";
+option java_multiple_files = true;
+
+package chat;
+
+service ChatService {
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+  rpc Subscribe(SubscribeRequest) returns (stream ChatMessage);
+  rpc GetHistory(GetHistoryRequest) returns (GetHistoryResponse);
+}
+
+message SendMessageRequest {
+  string username = 1;
+  string content  = 2;
+  string room     = 3;
+}
+
+message SendMessageResponse {
+  bool   success   = 1;
+  string messageId = 2;
+}
+
+message SubscribeRequest {
+  string username = 1;
+  string room     = 2;
+}
+
+message ChatMessage {
+  string messageId = 1;
+  string username  = 2;
+  string content   = 3;
+  string room      = 4;
+  int64  timestamp = 5;
+}
+
+message GetHistoryRequest {
+  string room  = 1;
+  int32  limit = 2;
+}
+
+message GetHistoryResponse {
+  repeated ChatMessage messages = 1;
+}

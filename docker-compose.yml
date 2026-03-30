@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: chat-postgres
+    environment:
+      POSTGRES_DB: chatdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: Asia/Kolkata
+    # This command forces the server to accept the Kolkata timezone
+    command: postgres -c timezone=Asia/Kolkata
+    ports:
+      - "5432:5432"
+    volumes:
+      - chat_pgdata:/var/lib/postgresql/data
+
+# This section MUST exist and be at the very bottom (zero indentation)
+volumes:
+  chat_pgdata:

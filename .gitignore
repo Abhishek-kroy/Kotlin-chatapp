@@ -1,0 +1,16 @@
+TODO.md
+
+.gradle/
+build/
+
+.DS_Store
+Thumbs.db
+
+*.log
+
+.idea/
+*.iml
+
+out/
+
+*.jar
